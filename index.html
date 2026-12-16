@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>原书书架</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f8f5ed;
+      --ink: #252824;
+      --muted: #595d54;
+      --rule: #ddd7c9;
+      --link: #275b50;
+    }
+    * { box-sizing: border-box }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 1rem/1.6 system-ui, sans-serif;
+    }
+    main {
+      max-width: 67rem;
+      margin-inline: auto;
+      padding: clamp(2.5rem, 8vw, 6rem) clamp(1.25rem, 5vw, 3.5rem);
+    }
+    h1, h2 { font-family: "Songti SC", "Noto Serif CJK SC", serif }
+    h1 {
+      font-size: clamp(2.6rem, 8vw, 4.75rem);
+      line-height: 1.12;
+      margin: 0 0 1.85rem;
+      padding-bottom: .9rem;
+      border-bottom: 1px solid var(--rule);
+    }
+    ul {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+      gap: 1.25rem;
+      margin: 0;
+      padding: 0;
+    }
+    .book a {
+      display: flex;
+      align-items: center;
+      gap: clamp(.8rem, 3vw, 1.4rem);
+      width: 100%;
+      height: 100%;
+      padding: clamp(.9rem, 3vw, 1.5rem);
+      border: 1px solid var(--rule);
+      border-radius: .35rem;
+      background: #fffcf6;
+      color: inherit;
+      text-decoration: none;
+    }
+    .book img {
+      display: block;
+      width: clamp(4.5rem, 16vw, 7rem);
+      height: auto;
+      flex-shrink: 0;
+      box-shadow: 0 .25rem .65rem #2b2a2026;
+    }
+    h2 { margin: 0; font-size: clamp(1.2rem, 4vw, 1.6rem); line-height: 1.4; color: var(--link) }
+    .book p { margin: .5rem 0 0; color: var(--muted) }
+    .book a:hover h2 { text-decoration: underline; text-underline-offset: .17em }
+    .book a:focus-visible { outline: 3px solid var(--link); outline-offset: 3px }
+    @media (min-width: 46rem) { .book:only-child { max-width: 32rem } }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>原书书架</h1>
+    <ul>
+      <li class="book">
+        <a href="Agent设计模式/index.html">
+          <img src="Agent设计模式/images/p001-001.jpeg" alt="">
+          <div>
+            <h2>Agent设计模式：图解可复用智能体架构</h2>
+            <p>黄佳</p>
+          </div>
+        </a>
+      </li>
+    </ul>
+  </main>
+</body>
+</html>

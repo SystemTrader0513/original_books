@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent设计模式：图解可复用智能体架构</title><style>
+:root{color-scheme:light;--paper:#fffdf9;--ink:#232829;--accent:#175967;--muted:#5b6566;--line:#dedbd2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1.07rem/1.85 "Songti SC","Noto Serif CJK SC",serif}
+main{max-width:52rem;margin:0 auto;padding:1.8rem clamp(1rem,5vw,3.5rem) 4rem}
+a{color:var(--accent);text-underline-offset:.18em}
+nav{display:flex;flex-wrap:wrap;gap:.25rem 1.15rem;font:0.92rem/1.6 system-ui,sans-serif}
+main>nav{border-bottom:1px solid var(--line);padding-bottom:.9rem}
+footer{padding-top:1rem;margin-top:2.5rem;border-top:1px solid var(--line)}
+h1,h2,h3,h4{line-height:1.4;overflow-wrap:anywhere}
+h1{font-size:clamp(1.65rem,5vw,2.55rem);margin:1.2rem 0 1rem}
+h2{margin-top:2.1em;color:var(--accent)}
+h3,h4{margin-top:1.55em}
+p,li{overflow-wrap:anywhere}
+p{margin:.75em 0}
+ul,ol{padding-left:1.55em}
+img{display:block;max-width:min(100%,44rem);height:auto;margin:1.4rem auto}
+img[alt="原书行内图"]{display:inline-block;max-width:1.1em;margin:0;vertical-align:middle}
+em{color:var(--muted)}
+code{font-family:ui-monospace,monospace}
+table{width:100%;border-collapse:collapse;margin-top:1rem}th,td{padding:.38rem clamp(.28rem,1.3vw,.8rem);text-align:left;border-bottom:1px solid var(--line)}th:nth-child(2),td:nth-child(2){white-space:nowrap}@media(max-width:450px){th,td{font-size:.88rem}}
+@media print{body{background:#fff}nav,footer{display:none}main{max-width:none;padding:0}img{max-height:80vh}h1,h2,h3,h4{break-after:avoid}}
+</style></head>
+<body><main><nav aria-label="书架导航"><a href="../index.html">返回书架</a></nav><article><h1>Agent设计模式：图解可复用智能体架构</h1>
+<p>黄佳 著</p>
+<table>
+<thead>
+<tr>
+<th>章节</th>
+<th>PDF 页码</th>
+<th>Markdown</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="cover.html">封面</a></td>
+<td>1</td>
+<td><a href="cover.md">MD</a></td>
+</tr>
+<tr>
+<td><a href="original-contents.html">原书目录</a></td>
+<td>2–3</td>
+<td><a href="original-contents.md">MD</a></td>
+</tr>
+<tr>
+<td><a href="copyright.html">版权信息</a></td>
+<td>4</td>
+<td><a href="copyright.md">MD</a></td>
+</tr>
+<tr>
+<td><a href="abstract.html">内容提要</a></td>
+<td>5</td>
+<td><a href="abstract.md">MD</a></td>
+</tr>
+<tr>
+<td><a href="recommendations.html">推荐语</a></td>
+<td>6–7</td>
+<td><a href="recommendations.md">MD</a></td>
+</tr>
+<tr>
+<td><a href="preface.html">前言</a></td>
+<td>8–12</td>
+<td><a href="preface.md">MD</a></td>
+</tr>
+<tr>
+<td><a href="prologue.html">题记</a></td>
+<td>13–14</td>
+<td><a href="prologue.md">MD</a></td>
+</tr>
+<tr>
+<td><a href="part-01.html">上篇 智能设计的哲学</a></td>
+<td>15</td>
+<td><a href="part-01.md">MD</a></td>
+</tr>
+<tr>
+<td><a href="chapter-01.html">第1章 从结构到智能：设计模式的世纪旅程</a></td>
+<td>16–44</td>
+<td><a href="chapter-01.md">MD</a></td>
+</tr>
+<tr>
+<td><a href="chapter-02.html">第2章 从模式到意图：软件工程的范式迁移</a></td>
+<td>45–73</td>
+<td><a href="chapter-02.md">MD</a></td>
+</tr>
+<tr>
+<td><a href="chapter-03.html">第3章 从设计到演化，欢迎来到Agent时代</a></td>
+<td>74–124</td>
+<td><a href="chapter-03.md">MD</a></td>
+</tr>
+<tr>
+<td><a href="part-02.html">下篇 智能设计模式</a></td>
+<td>125</td>
+<td><a href="part-02.md">MD</a></td>
+</tr>
+<tr>
+<td><a href="chapter-04.html">第4章 感知模式</a></td>
+<td>126–152</td>
+<td><a href="chapter-04.md">MD</a></td>
+</tr>
+<tr>
+<td><a href="chapter-05.html">第5章 记忆模式</a></td>
+<td>153–179</td>
+<td><a href="chapter-05.md">MD</a></td>
+</tr>
+<tr>
+<td><a href="chapter-06.html">第6章 推理模式</a></td>
+<td>180–216</td>
+<td><a href="chapter-06.md">MD</a></td>
+</tr>
+<tr>
+<td><a href="chapter-07.html">第7章 行动模式</a></td>
+<td>217–251</td>
+<td><a href="chapter-07.md">MD</a></td>
+</tr>
+<tr>
+<td><a href="chapter-08.html">第8章 反思模式</a></td>
+<td>252–278</td>
+<td><a href="chapter-08.md">MD</a></td>
+</tr>
+<tr>
+<td><a href="chapter-09.html">第9章 协作模式</a></td>
+<td>279–311</td>
+<td><a href="chapter-09.md">MD</a></td>
+</tr>
+<tr>
+<td><a href="afterword.html">后记 熵的园丁：从软件工程到Agent工程的生物化演进</a></td>
+<td>312–314</td>
+<td><a href="afterword.md">MD</a></td>
+</tr>
+</tbody>
+</table>
+</article></main></body></html>
