@@ -1,0 +1,84 @@
+:root {
+  color-scheme: light;
+  --paper: #f8f6ef;
+  --ink: #222b27;
+  --muted: #56635d;
+  --line: #d9ded1;
+  --accent: #235e52;
+  --serif: "Songti SC", "Noto Serif CJK SC", Georgia, serif;
+}
+* { box-sizing: border-box }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1rem/1.8 -apple-system, BlinkMacSystemFont, "PingFang SC", system-ui, sans-serif;
+}
+main { max-width: 74rem; margin: auto; padding: 1.5rem clamp(1rem, 5vw, 3.5rem) 4rem }
+a { color: var(--accent); text-underline-offset: .18em }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px }
+nav { display: flex; flex-wrap: wrap; gap: .45rem 1rem; font-size: .88rem; color: var(--muted) }
+.page-head { padding: clamp(1.5rem, 5vw, 3rem) 0 1.3rem; border-bottom: 1px solid var(--line); margin-bottom: 1.8rem }
+.eyebrow, .meta { font-size: .9rem; color: var(--muted) }
+h1, h2, h3 { font-family: var(--serif); line-height: 1.36; overflow-wrap: anywhere }
+h1 { font-size: clamp(1.95rem, 5.5vw, 3.6rem); margin: .4rem 0 .65rem }
+h2 { margin: 2.05em 0 .72em; font-size: 1.65rem }
+h3 { margin: 1.65em 0 .55em; font-size: 1.25rem }
+.reading { display: grid; grid-template-columns: minmax(0, 12.5rem) minmax(0, 47rem); gap: clamp(1.4rem, 5vw, 4rem) }
+aside { min-width: 0 }
+aside details { position: sticky; top: 1.25rem; max-height: calc(100vh - 3rem); overflow: auto; font-size: .88rem }
+summary { cursor: pointer; font-weight: 700 }
+aside ul, .lessons { list-style: none; margin: .65rem 0 0; padding: 0 }
+aside li { margin-bottom: .52rem }
+article > :first-child { margin-top: 0 }
+article { min-width: 0; overflow-wrap: anywhere }
+article p { margin: .85em 0 }
+article figure { margin: 1.55rem 0 }
+article img { display: block; max-width: 100%; height: auto; margin: 1rem auto; border-radius: .2rem }
+pre { overflow: auto; padding: 1rem; background: #eaece4; border: 1px solid var(--line); border-radius: .35rem; font: .85rem/1.6 ui-monospace, monospace }
+code { font-family: ui-monospace, monospace }
+blockquote { border-inline-start: 3px solid var(--accent); margin-inline: 0; padding-inline: 1rem; color: var(--muted) }
+article table { border-collapse: collapse; display: block; overflow-x: auto }
+th, td { padding: .45rem .65rem; border: 1px solid var(--line) }
+footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line) }
+footer nav { justify-content: space-between }
+.lessons { max-width: 51rem; border-top: 1px solid var(--line) }
+.lessons a { display: grid; grid-template-columns: 2em minmax(0,1fr) auto; align-items: center; gap: .9rem; padding: 1rem 0; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none }
+.lessons a:hover { color: var(--accent) }
+.number, .arrow { color: var(--accent); font-family: ui-monospace, monospace }
+@media (max-width: 47rem) {
+  .reading { grid-template-columns: minmax(0,1fr) }
+  aside details { position: static; max-height: 14rem; padding: .65rem .8rem; border: 1px solid var(--line); border-radius: .35rem }
+}
+@media print {
+  aside, nav { display: none }
+  .reading { display: block }
+  body { background: white }
+  pre { white-space: pre-wrap }
+}
+
+.snippet {
+  margin: 1.25rem 0;
+  border: 1px solid var(--line);
+  border-radius: .45rem;
+  background: #eef0ea;
+}
+.snippet-label {
+  padding: .42rem .85rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font: 600 .75rem/1.5 ui-monospace, "PingFang SC", monospace;
+}
+.snippet pre {
+  margin: 0;
+  max-width: 100%;
+  padding: .85rem 1rem;
+  border: 0;
+  background: transparent;
+  tab-size: 4;
+}
+.snippet .k, .snippet .kc, .snippet .kn, .snippet .ow { color: #63357d; font-weight: 600 }
+.snippet .s, .snippet .s1, .snippet .s2, .snippet .sa, .snippet .sd { color: #225e48 }
+.snippet .c, .snippet .c1 { color: #526257 }
+.snippet .nf, .snippet .nc, .snippet .nd { color: #285386 }
+.snippet .mi, .snippet .mf { color: #8b4817 }
